@@ -1,7 +1,15 @@
+/* Centre la carte au milieu de la page */
+.login-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 1rem;
+}
+
 .login-card {
+  width: 100%;
   max-width: 420px;
-  margin-left: auto;
-  margin-right: auto;
 }
 
 .form-group {

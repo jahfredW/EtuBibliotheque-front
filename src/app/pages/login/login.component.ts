@@ -7,6 +7,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MaterialModule } from '../../shared/material.module';
 import { UserService } from '../../core/service/user.service';
 import { Login } from '../../core/models/Login';
+import { LoginResponse } from '../../core/models/LoginResponse';
 
 @Component({
   selector: 'app-login',
@@ -56,12 +57,12 @@ export class LoginComponent implements OnInit {
       .login(credentials)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
-        next: (token: string) => {
+        next: (response: LoginResponse) => {
           this.loading = false;
           this.success = true;
           // Le token sera lu par l'intercepteur HTTP (étape suivante)
           // stockage du token en localstorage
-          localStorage.setItem('token', token);
+          localStorage.setItem('token', response.token);
           // TODO : rediriger vers la liste des étudiants une fois l'écran créé
         },
         error: (err: HttpErrorResponse) => {

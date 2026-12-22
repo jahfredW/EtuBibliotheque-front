@@ -3,19 +3,20 @@ import { Register } from '../models/Register';
 import { Login } from '../models/Login';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { LoginResponse } from '../models/LoginResponse';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class UserService {
-  constructor(private httpClient: HttpClient) { }
+  constructor(private httpClient: HttpClient) {}
 
   register(user: Register): Observable<Object> {
     return this.httpClient.post('/api/register', user);
   }
 
-  // Le back renvoie le token JWT en texte brut (pas en JSON) : responseType 'text'
-  login(credentials: Login): Observable<string> {
-    return this.httpClient.post('/api/login', credentials, { responseType: 'text' });
+  // Le back renvoie le token JWT dans un objet JSON { token }
+  login(credentials: Login): Observable<LoginResponse> {
+    return this.httpClient.post<LoginResponse>('/api/login', credentials);
   }
 }

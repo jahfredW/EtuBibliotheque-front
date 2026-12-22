@@ -1,5 +1,6 @@
 import {Register} from '../models/Register';
 import {Login} from '../models/Login';
+import {LoginResponse} from '../models/LoginResponse';
 import {Observable, of} from 'rxjs';
 
 
@@ -9,7 +10,7 @@ export class UserMockService {
     return of();
   }
 
-  login(credentials: Login): Observable<string> {
-    return of('faux-token');
+  login(credentials: Login): Observable<LoginResponse> {
+    return of({ token: 'faux-token' });
   }
 }
