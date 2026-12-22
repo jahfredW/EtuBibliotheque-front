@@ -1,0 +1,14 @@
+.login-card {
+  max-width: 420px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.register-link {
+  margin-top: 1rem;
+  margin-bottom: 0;
+}
