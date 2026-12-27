@@ -45,11 +45,11 @@ npm run e2e       # tests end-to-end (Cypress, API simulée), couverture dans co
 
 Jest et Cypress échouent sous 80 % de couverture.
 
-Rapports livrés (à ouvrir dans un navigateur) :
+Rapports livrés (liens vers les pages publiées, ou fichiers à ouvrir dans un navigateur) :
 
 | Rapport | Fichier |
 | --- | --- |
-| Tests Jest | `rapports/jest/tests-jest.html` |
-| Couverture Jest | `rapports/jest/index.html` |
-| Tests E2E | `rapports/e2e/tests-e2e.html` |
-| Couverture E2E | `rapports/e2e/index.html` |
+| Tests Jest | [rapports/jest/tests-jest.html](https://jahfredw.github.io/EtuBibliotheque-front/rapports/jest/tests-jest.html) |
+| Couverture Jest | [rapports/jest/index.html](https://jahfredw.github.io/EtuBibliotheque-front/rapports/jest/index.html) |
+| Tests E2E | [rapports/e2e/tests-e2e.html](https://jahfredw.github.io/EtuBibliotheque-front/rapports/e2e/tests-e2e.html) |
+| Couverture E2E | [rapports/e2e/index.html](https://jahfredw.github.io/EtuBibliotheque-front/rapports/e2e/index.html) |
