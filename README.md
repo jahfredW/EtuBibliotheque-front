@@ -36,24 +36,20 @@ ng build
 
 This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
 
-## Running unit tests
-
-To execute unit tests with the [Jest](https://jestjs.io/) test runner, use the following command:
+## Tests
 
 ```bash
-jest
+npm test          # tests unitaires et d'intégration (Jest), couverture dans coverage/
+npm run e2e       # tests end-to-end (Cypress, API simulée), couverture dans coverage-e2e/
 ```
 
-## Running end-to-end tests
+Jest et Cypress échouent sous 80 % de couverture.
 
-For end-to-end (e2e) testing, run:
+Rapports livrés (à ouvrir dans un navigateur) :
 
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+| Rapport | Fichier |
+| --- | --- |
+| Tests Jest | `rapports/jest/tests-jest.html` |
+| Couverture Jest | `rapports/jest/index.html` |
+| Tests E2E | `rapports/e2e/tests-e2e.html` |
+| Couverture E2E | `rapports/e2e/index.html` |
