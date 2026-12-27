@@ -1,6 +1,9 @@
 <div class="card m-3">
   <h5 class="card-header">Registration Form</h5>
   <div class="card-body">
+    @if (errorMessage) {
+      <div class="alert alert-danger" role="alert">{{ errorMessage }}</div>
+    }
     <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
       <div class="form-row">
         <div class="form-group col-5">
@@ -13,9 +16,7 @@
           />
           @if (submitted && form['firstName'].errors) {
             <div class="invalid-feedback">
-              @if (form['firstName'].errors?.['required']) {
-                <div>First Name is required</div>
-              }
+              <div>First Name is required</div>
             </div>
           }
         </div>
@@ -29,9 +30,7 @@
           />
           @if (submitted && form['lastName'].errors) {
             <div class="invalid-feedback">
-              @if (form['lastName'].errors?.['required']) {
-                <div>Last Name is required</div>
-              }
+              <div>Last Name is required</div>
             </div>
           }
         </div>
@@ -46,9 +45,7 @@
         />
         @if (submitted && form['login'].errors) {
           <div class="invalid-feedback">
-            @if (form['login'].errors?.['required']) {
-              <div>Login is required</div>
-            }
+            <div>Login is required</div>
           </div>
         }
       </div>
@@ -56,21 +53,19 @@
       <div class="form-group">
         <label>Password</label>
         <input
-          type="text"
+          type="password"
           formControlName="password"
           class="form-control"
           [ngClass]="{ 'is-invalid': submitted && form['password'].errors }"
         />
         @if (submitted && form['password'].errors) {
           <div class="invalid-feedback">
-            @if (form['password'].errors?.['required']) {
-              <div>password is required</div>
-            }
+            <div>password is required</div>
           </div>
         }
       </div>
       <div class="text-center">
-        <button class="btn btn-primary mr-1">Register</button>
+        <button class="btn btn-primary mr-1" [disabled]="loading">Register</button>
         <button class="btn btn-secondary" type="reset" (click)="onReset()">
           Cancel
         </button>

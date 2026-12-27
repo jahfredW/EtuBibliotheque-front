@@ -1,1 +1,12 @@
+<nav class="navbar navbar-dark bg-dark">
+  <a class="navbar-brand" routerLink="/">EtuBibliothèque</a>
+  <div>
+    @if (authService.isLoggedIn()) {
+      <a class="btn btn-link text-light" routerLink="/students">Étudiants</a>
+      <button type="button" class="btn btn-outline-light" (click)="logout()">Se déconnecter</button>
+    } @else {
+      <a class="btn btn-link text-light" routerLink="/login">Se connecter</a>
+    }
+  </div>
+</nav>
 <router-outlet/>

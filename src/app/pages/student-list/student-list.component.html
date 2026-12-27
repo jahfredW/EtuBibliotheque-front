@@ -1,0 +1,39 @@
+<div class="container mt-3">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="m-0">Étudiants</h4>
+    <a class="btn btn-primary" routerLink="/students/new">Ajouter un étudiant</a>
+  </div>
+
+  @if (errorMessage) {
+    <div class="alert alert-danger" role="alert">{{ errorMessage }}</div>
+  }
+  @if (successMessage) {
+    <div class="alert alert-success" role="status">{{ successMessage }}</div>
+  }
+
+  @if (loading) {
+    <p>Chargement…</p>
+  } @else if (students.length) {
+    <table class="table">
+      <thead>
+        <tr><th>Prénom</th><th>Nom</th><th>E-mail</th><th>Actions</th></tr>
+      </thead>
+      <tbody>
+        @for (student of students; track student.id) {
+          <tr>
+            <td>{{ student.firstName }}</td>
+            <td>{{ student.lastName }}</td>
+            <td>{{ student.email }}</td>
+            <td>
+              <a class="btn btn-sm btn-outline-secondary mr-1" [routerLink]="['/students', student.id]">Détail</a>
+              <a class="btn btn-sm btn-outline-primary mr-1" [routerLink]="['/students', student.id, 'edit']">Modifier</a>
+              <button type="button" class="btn btn-sm btn-outline-danger" (click)="onDelete(student)">Supprimer</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  } @else if (!errorMessage) {
+    <p>Aucun étudiant enregistré.</p>
+  }
+</div>

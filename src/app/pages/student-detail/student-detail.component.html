@@ -1,0 +1,18 @@
+<div class="container mt-3">
+  @if (errorMessage) {
+    <div class="alert alert-danger" role="alert">{{ errorMessage }}</div>
+  }
+  @if (loading) {
+    <p>Chargement…</p>
+  }
+  @if (student) {
+    <div class="card mb-3">
+      <h5 class="card-header">{{ student.firstName }} {{ student.lastName }}</h5>
+      <div class="card-body">
+        <p>E-mail : {{ student.email }}</p>
+        <a class="btn btn-primary" [routerLink]="['/students', student.id, 'edit']">Modifier</a>
+      </div>
+    </div>
+  }
+  <a routerLink="/students">Retour à la liste</a>
+</div>

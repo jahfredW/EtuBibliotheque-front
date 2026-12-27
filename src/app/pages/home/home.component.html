@@ -1,0 +1,10 @@
+<div class="jumbotron text-center m-3">
+  <h1>EtuBibliothèque</h1>
+  <p class="lead">Gestion des étudiants abonnés à la bibliothèque.</p>
+  @if (authService.isLoggedIn()) {
+    <a class="btn btn-primary" routerLink="/students">Voir les étudiants</a>
+  } @else {
+    <a class="btn btn-primary mr-2" routerLink="/login">Se connecter</a>
+    <a class="btn btn-outline-primary" routerLink="/register">Créer un compte agent</a>
+  }
+</div>

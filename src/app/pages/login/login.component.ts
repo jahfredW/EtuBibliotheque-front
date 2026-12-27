@@ -2,12 +2,14 @@ import { Component, DestroyRef, inject, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MaterialModule } from '../../shared/material.module';
 import { UserService } from '../../core/service/user.service';
 import { Login } from '../../core/models/Login';
 import { LoginResponse } from '../../core/models/LoginResponse';
+import { AuthService } from '../../core/service/auth.service';
+import { notBlank } from '../../core/utils/validators';
 
 @Component({
   selector: 'app-login',
@@ -20,6 +22,8 @@ export class LoginComponent implements OnInit {
   private userService = inject(UserService);
   private formBuilder = inject(FormBuilder);
   private destroyRef = inject(DestroyRef);
+  private authService = inject(AuthService);
+  private router = inject(Router);
 
   loginForm: FormGroup = new FormGroup({});
   submitted = false;
@@ -31,7 +35,7 @@ export class LoginComponent implements OnInit {
 
   ngOnInit(): void {
     this.loginForm = this.formBuilder.group({
-      login: ['', Validators.required],
+      login: ['', notBlank],
       password: ['', Validators.required],
     });
   }
@@ -60,10 +64,9 @@ export class LoginComponent implements OnInit {
         next: (response: LoginResponse) => {
           this.loading = false;
           this.success = true;
-          // Le token sera lu par l'intercepteur HTTP (étape suivante)
-          // stockage du token en localstorage
-          localStorage.setItem('token', response.token);
-          // TODO : rediriger vers la liste des étudiants une fois l'écran créé
+          // Le token sera ajouté aux requêtes par l'intercepteur HTTP
+          this.authService.saveToken(response.token);
+          this.router.navigate(['/students']);
         },
         error: (err: HttpErrorResponse) => {
           this.loading = false;
